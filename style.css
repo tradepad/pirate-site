@@ -1,3 +1,11 @@
+/* The app's own fonts, served from here (licences beside them). Until they arrive the phone's own font shows,
+   stretched to the same width so nothing jumps, which also keeps a guide section where the app opened it. */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("assets/fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600 700; font-display: swap; src: url("assets/fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url("assets/fonts/space-grotesk-600.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("assets/fonts/space-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter stand-in"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 107.1%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Space Grotesk stand-in"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 102%; ascent-override: 96.4%; descent-override: 28.6%; line-gap-override: 0%; }
 :root {
   --bg: #0E1116;
   --card: #171B22;
@@ -7,13 +15,13 @@
   --muted: #9BA3AF;
   --hover: #1E232C;
   --fill: #F2C14E;
+  color-scheme: dark;
 }
 
-/* The help pages (class "themed") also have a light version, in the app's own LIGHT colours (src/theme.ts
+/* Every page also has a light version, in the app's own LIGHT colours (src/theme.ts
    in the app). PiRate opens them with ?look=light or ?look=dark, which look.js puts on <html>. With neither,
    they follow the phone. The two light blocks must stay the same. */
-:root.themed { color-scheme: dark; }
-:root.themed[data-look="light"] {
+:root[data-look="light"] {
   --bg: #F6F4EE;
   --card: #FFFFFF;
   --line: #E7E3D9;
@@ -24,7 +32,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
-  :root.themed:not([data-look]) {
+  :root:not([data-look]) {
     --bg: #F6F4EE;
     --card: #FFFFFF;
     --line: #E7E3D9;
@@ -36,12 +44,13 @@
   }
 }
 * { box-sizing: border-box; }
+h1, h2, h3, .wordmark, .icon, code { font-family: "Space Grotesk", "Space Grotesk stand-in", system-ui, sans-serif; font-weight: 700; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Inter, "Inter stand-in", system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.6;
 }
@@ -66,13 +75,13 @@ li { margin-bottom: 6px; }
 .hero { text-align: center; padding: 24px 0 8px; }
 .icon {
   width: 112px; height: 112px; margin: 0 auto 24px; border-radius: 26px;
-  background: var(--card); border: 1px solid var(--line);
+  background: #171B22; border: 1px solid #262C36; /* the app icon: gold on dark in both looks */
   display: flex; align-items: center; justify-content: center;
-  font-size: 68px; font-weight: 700; color: var(--gold); line-height: 1;
+  font-size: 68px; color: #F2C14E; line-height: 1;
 }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 32px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
-.card h2 { margin: 0 0 6px; font-size: 18px; }
+.card h2 { margin: 0 0 6px; padding-top: 0; border-top: 0; font-size: 18px; }
 .card p { margin: 0; color: var(--muted); font-size: 16px; }
 .pill { display: inline-block; margin-top: 20px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
@@ -86,7 +95,7 @@ section { scroll-margin-top: 16px; }
 section h2 { padding-top: 12px; border-top: 1px solid var(--line); }
 .steps li { margin-bottom: 10px; }
 .tip { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--fill); border-radius: 10px; padding: 12px 16px; font-size: 16px; }
-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+code { font-weight: 600; font-size: 0.95em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
 .more { text-align: center; margin-top: 20px; }
 .more a { font-weight: 600; text-decoration: none; }
 
