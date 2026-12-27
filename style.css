@@ -85,3 +85,10 @@ details.card p { margin-top: 10px; }
 .videos figure { margin: 0; }
 .videos figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; }
 @media (min-width: 600px) { .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The video at the top of each guide section: small enough that the steps show below it */
+.watch { margin: 14px 0 18px; text-align: center; }
+.watch video { width: min(220px, 62%); margin: 0 auto; }
+.watch.wide video { width: 100%; max-width: 520px; }
+.watch figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.watch figcaption a { white-space: nowrap; }
