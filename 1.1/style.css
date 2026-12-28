@@ -119,14 +119,17 @@ section.first h2 { padding-top: 0; border-top: 0; }
 details.card { margin-bottom: 10px; }
 details.card summary { cursor: pointer; font-weight: 600; }
 details.card p { margin-top: 10px; }
-.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-.videos figure { margin: 0; }
-.videos figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; }
-@media (min-width: 600px) { .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shares { display: grid; gap: 14px; }
+.share { scroll-margin-top: 16px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.act { min-height: 44px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--gold); font: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
+.act:hover { border-color: var(--gold); }
+.act:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.act.main { background: var(--fill); border-color: var(--fill); color: #14171C; font-weight: 600; }
+.share .said:not(:empty) { margin-top: 10px; }
 
 /* The video at the top of each guide section: small enough that the steps show below it */
 .watch { margin: 14px 0 18px; text-align: center; }
 .watch video { width: min(220px, 62%); margin: 0 auto; }
-.watch.wide video { width: 100%; max-width: 520px; }
 .watch figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 .watch figcaption a { white-space: nowrap; }
